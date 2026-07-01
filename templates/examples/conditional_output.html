@@ -1,0 +1,75 @@
+{!--
+    Conditional Output — Grid and Fluid fields
+    ===========================================
+    The suffix pattern works on Grid and Fluid field NAMES, not on
+    column/block names inside them. The suffix attaches to the field
+    tag itself.
+
+    Grid:   {features{lang_suffix}:column_name}
+    Fluid:  {page_content{lang_suffix}:block_name}
+
+    This means you need a separate Grid/Fluid field per language:
+      features      (default/EN)
+      features_sv   (Swedish)
+--}
+
+
+{!-- ============================================================
+     GRID EXAMPLE
+     Shows a grid field with suffixed field name.
+     Column names (heading, body) stay the same across languages —
+     only the grid field itself is duplicated per language.
+     ============================================================ --}
+
+{exp:channel:entries channel="products" url_title="{segment_2}" limit="1"}
+
+    {features{lang_suffix}}
+        {if {features{lang_suffix}:count} == 1}
+            <h2>Features</h2>
+            <div class="features-grid">
+        {/if}
+
+        <div class="feature-card">
+            <h3>{features{lang_suffix}:heading}</h3>
+            <p>{features{lang_suffix}:body}</p>
+        </div>
+
+        {if {features{lang_suffix}:count} == {features{lang_suffix}:total_rows}}
+            </div>
+        {/if}
+    {/features{lang_suffix}}
+
+{/exp:channel:entries}
+
+
+{!-- ============================================================
+     FLUID EXAMPLE
+     Shows a Fluid field with suffixed field name.
+     Block type names (text_block, cta_block) stay the same —
+     only the Fluid field itself is duplicated per language.
+     ============================================================ --}
+
+{exp:channel:entries channel="pages" url_title="{segment_1}" limit="1"}
+
+    {page_content{lang_suffix}}
+
+        {page_content{lang_suffix}:text_block}
+            <div class="content-block">
+                {if text_block:heading}<h2>{text_block:heading}</h2>{/if}
+                {if text_block:body}{text_block:body}{/if}
+            </div>
+        {/page_content{lang_suffix}:text_block}
+
+        {page_content{lang_suffix}:cta_block}
+            <div class="cta-block">
+                {if cta_block:heading}<h2>{cta_block:heading}</h2>{/if}
+                {if cta_block:text}<p>{cta_block:text}</p>{/if}
+                {if cta_block:button_label}
+                    <a href="{cta_block:button_url}" class="btn">{cta_block:button_label}</a>
+                {/if}
+            </div>
+        {/page_content{lang_suffix}:cta_block}
+
+    {/page_content{lang_suffix}}
+
+{/exp:channel:entries}

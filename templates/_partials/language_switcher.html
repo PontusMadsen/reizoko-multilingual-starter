@@ -1,0 +1,29 @@
+{!--
+    Language Switcher
+    =================
+    Renders a link for each language, highlighting the active one.
+
+    URL structure (approach B — default language at root):
+      - Default (EN): /page-slug
+      - Secondary (SV): /sv/page-slug
+
+    For the default language, we link to /{segment_1}...
+    For secondary languages, we prepend the language folder: /sv/{segment_1}...
+
+    The {if segment_N} conditionals preserve the current URL depth
+    so the visitor stays on the same page when switching language.
+
+    To add a language:
+      1. Add another <a> tag following the pattern below.
+      2. Use the lang_code of the new language in the href and condition.
+--}
+
+<nav class="language-switcher" aria-label="Language">
+    {!-- Default language (served from root, no prefix) --}
+    <a href="/{segment_1}{if segment_2}/{segment_2}{/if}"
+       {if lang_code == "en"}class="active" aria-current="true"{/if}>EN</a>
+
+    {!-- Secondary language --}
+    <a href="/sv/{segment_1}{if segment_2}/{segment_2}{/if}"
+       {if lang_code == "sv"}class="active" aria-current="true"{/if}>SV</a>
+</nav>

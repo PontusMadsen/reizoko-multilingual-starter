@@ -1,0 +1,31 @@
+# ExpressionEngine
+system/ee/ExpressionEngine/
+system/ee/installer/
+system/user/cache/*
+system/user/templates/default_site/.well-known.group/
+images/avatars/
+images/captchas/
+images/member_photos/
+images/pm_attachments/
+images/signature_attachments/
+images/uploads/
+sized/
+
+# Environment / secrets
+.env
+config.php
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project internals (not part of the starter kit)
+.claude/
+_source/
+reizoko-multilingual-starter-PLAN.md

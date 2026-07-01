@@ -1,0 +1,32 @@
+{!--
+    Suffix Field Output — the core pattern
+    =======================================
+    This is the main multilingual trick. You create suffixed copies of
+    each translatable field:
+
+      title       (default/EN — no suffix)
+      title_sv    (Swedish)
+
+    In templates, use {field_name{lang_suffix}} instead of {field_name}.
+    EE replaces {lang_suffix} as a global variable BEFORE parsing fields,
+    so the template engine sees a normal field tag.
+
+    Result:
+      - EN visitor: {title{lang_suffix}} → {title}   → "Our Products"
+      - SV visitor: {title{lang_suffix}} → {title_sv} → "Våra Produkter"
+--}
+
+{exp:channel:entries channel="pages" url_title="{segment_1}" limit="1"}
+
+    <h1>{title{lang_suffix}}</h1>
+
+    <div class="page-body">
+        {body{lang_suffix}}
+    </div>
+
+    {!-- Non-translatable fields (images, dates, etc.) need no suffix --}
+    {if hero_image}
+        <img src="{hero_image}" alt="{title{lang_suffix}}">
+    {/if}
+
+{/exp:channel:entries}

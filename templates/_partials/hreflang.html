@@ -1,0 +1,28 @@
+{!--
+    Hreflang Tags
+    =============
+    Place inside <head> to tell search engines which language versions
+    of a page exist. Google uses these to serve the right version in
+    localized search results.
+
+    URL structure (approach B — default language at root):
+      - Default (EN): https://example.com/page-slug
+      - Secondary (SV): https://example.com/sv/page-slug
+
+    x-default points to the default language version.
+
+    To add a language:
+      1. Add another <link> tag following the pattern below.
+      2. Update x-default if the fallback language changes.
+
+    Reference: https://developers.google.com/search/docs/specialty/international/localized-versions
+--}
+
+{!-- Default language (root, no prefix) --}
+<link rel="alternate" hreflang="en" href="{site_url}{segment_1}{if segment_2}/{segment_2}{/if}">
+
+{!-- Secondary language --}
+<link rel="alternate" hreflang="sv" href="{site_url}sv/{segment_1}{if segment_2}/{segment_2}{/if}">
+
+{!-- Fallback: tell search engines which version to show when no language matches --}
+<link rel="alternate" hreflang="x-default" href="{site_url}{segment_1}{if segment_2}/{segment_2}{/if}">
